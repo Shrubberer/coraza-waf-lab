@@ -1,6 +1,6 @@
 # Coraza WAF lab on OpenShift Local
 
-Block requests carrying `X-Lab-Block: yes` at an Istio gateway. The direct and protected routes serve the same echo deployment.
+Author a rule in Rules Studio using SecLang, the ModSecurity rule language understood by Coraza. The protected OpenShift Route sends requests to the Istio ingress gateway, where the Envoy proxy runs Coraza as a WebAssembly (Wasm) filter. The filter blocks requests carrying `X-Lab-Block: yes`. Envoy forwards allowed requests to the echo service. The direct Route reaches the same service for comparison.
 
 ## Prerequisites
 
