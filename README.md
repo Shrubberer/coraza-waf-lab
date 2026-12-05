@@ -4,19 +4,15 @@ Block requests carrying `X-Lab-Block: yes` at an Istio gateway. The direct and p
 
 ## Prerequisites
 
-- OpenShift Local with cluster-admin access, Gateway API v1 and Red Hat OpenShift Service Mesh 3 installed.
+- OpenShift Local with cluster-admin access, Gateway API v1 and a ready Service Mesh 3 Istio control plane with revision `default` and an accepted `istio` GatewayClass.
 - Git, oc, Helm 3 and curl. Run commands from the repository root.
-- Tested with OpenShift 5.0.0, Kubernetes 1.36.5 and Service Mesh operator 3.5.1.
+- Tested with OpenShift 5.0.0, Kubernetes 1.36.5 and Service Mesh operator 3.5.1 and Istio v1.31.4.
 
 ## 1. Deploy echo and the gateway
-
-The mesh stage creates or updates the shared `Istio/default` control plane to v1.31.4. Skip it when reusing a compatible default control plane.
 
 ```sh
 oc apply -k baseline
 oc rollout status deployment/echo -n coraza-waf-lab
-oc apply -k mesh
-oc rollout status deployment/istiod -n istio-system
 oc get gatewayclass istio
 oc apply -k gateway
 oc wait --for=condition=Programmed gateway.gateway.networking.k8s.io/coraza-gateway -n coraza-waf-lab --timeout=180s
@@ -85,6 +81,6 @@ Repeat the marked request on the protected route. Expect **200** after reload.
 
 ## Cleanup and Git
 
-Delete the lab workloads with `oc delete namespace coraza-waf-lab`. To remove shared components on a dedicated cluster, run `helm uninstall coraza -n coraza-system` and `oc delete istio default`.
+Delete the lab workloads with `oc delete namespace coraza-waf-lab`. To remove shared components on a dedicated cluster, run `helm uninstall coraza -n coraza-system`.
 
 To publish, run `git remote add origin YOUR_REMOTE_URL` and `git push -u origin main`.
