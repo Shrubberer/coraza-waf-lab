@@ -1,0 +1,30 @@
+# RuleSource virtual-patch-lab-header and the RuleSet lab that runs it.
+apiVersion: waf.k8s.coraza.io/v1alpha1
+kind: RuleSource
+metadata:
+  name: virtual-patch-lab-header
+spec:
+  rules: |
+    SecRule REQUEST_HEADERS:X-Lab-Block "@streq yes" \
+        "id:1000003,\
+        phase:1,\
+        deny,\
+        status:403,\
+        t:none,\
+        log,\
+        msg:'Virtual patch lab-header: Block marked lab requests',\
+        logdata:'Matched %{MATCHED_VAR_NAME}: %{MATCHED_VAR}',\
+        tag:'virtual-patch',\
+        tag:'lab-header',\
+        severity:'CRITICAL',\
+        ver:'lab-header'"
+---
+apiVersion: waf.k8s.coraza.io/v1alpha1
+kind: RuleSet
+metadata:
+  name: lab
+  namespace: coraza-waf-lab
+spec:
+  sources:
+    - name: lab-rules
+    - name: virtual-patch-lab-header

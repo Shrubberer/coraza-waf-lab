@@ -1,0 +1,29 @@
+apiVersion: waf.k8s.coraza.io/v1alpha1
+kind: RuleSource
+metadata:
+  name: lab-rules
+  namespace: coraza-waf-lab
+spec:
+  rules: |
+    SecRuleEngine On
+---
+apiVersion: waf.k8s.coraza.io/v1alpha1
+kind: RuleSet
+metadata:
+  name: lab
+  namespace: coraza-waf-lab
+spec:
+  sources:
+    - name: lab-rules
+---
+apiVersion: waf.k8s.coraza.io/v1alpha1
+kind: Engine
+metadata:
+  name: lab
+  namespace: coraza-waf-lab
+spec:
+  ruleSet: {name: lab}
+  target: {type: Gateway, name: coraza-gateway, provider: Istio}
+  failurePolicy: fail
+  driver: {type: wasm, wasm: {}}
+

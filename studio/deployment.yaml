@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rules-studio
+  namespace: coraza-waf-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: rules-studio}
+  template:
+    metadata:
+      labels: {app: rules-studio}
+    spec:
+      containers:
+        - name: rules-studio
+          image: quay.io/rhn_support_milang/rules-studio:v0.0.1
+          ports:
+            - containerPort: 8080
