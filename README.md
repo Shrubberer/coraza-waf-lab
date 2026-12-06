@@ -1,6 +1,6 @@
 # Coraza WAF lab on OpenShift Local
 
-Author a rule in Rules Studio using SecLang, the ModSecurity rule language understood by Coraza. The protected OpenShift Route sends requests to the Istio ingress gateway, where the Envoy proxy runs Coraza as a WebAssembly (Wasm) filter. The filter blocks requests carrying `X-Lab-Block: yes`. Envoy forwards allowed requests to the echo service. The direct Route reaches the same service for comparison.
+This lab was inspired by [Coraza Rules Studio](https://github.com/michaelalang/coraza-rules-studio) by [michaelalang](https://github.com/michaelalang). Its graphical editor generates rules in SecLang, the ModSecurity rule language supported by Coraza. The protected OpenShift Route sends requests to the Istio ingress gateway, where the Envoy proxy runs Coraza as a WebAssembly (Wasm) filter. The filter blocks requests carrying `X-Lab-Block: yes`. Envoy forwards allowed requests to the echo service. The direct Route reaches the same service for comparison.
 
 ## Prerequisites
 
@@ -54,7 +54,7 @@ oc port-forward -n coraza-waf-lab deployment/rules-studio 8080:8080
 
 1. Open http://localhost:8080, import `policy/starter.yaml` and select RuleSet `lab`.
 2. Create virtual patch `lab-header`. Set header `X-Lab-Block` **equals** `yes`, action **deny**, HTTP **403**.
-3. Preview the phase-1 SecLang rule and download the YAML as `policy/my-export.yaml`. For a known-good export, use `policy/reference.yaml` in the command below.
+3. Preview the phase-1 SecLang rule and download the YAML as `policy/my-export.yaml`. To replay the tested policy, use [policy/reference.yaml](policy/reference.yaml), generated with the [Rules Studio builder and YAML exporter](https://github.com/michaelalang/coraza-rules-studio/tree/fde953b41133b092e5f19d2ac78918791fc59955/js).
 
 ```sh
 oc apply -n coraza-waf-lab -f policy/my-export.yaml
