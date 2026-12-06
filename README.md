@@ -79,4 +79,4 @@ oc apply -n coraza-waf-lab -f policy/starter.yaml
 
 Repeat the marked request on the protected route. Expect **200** after reload.
 
-
+Further reading: [Community SecLang rules for Java4Shell (CVE-2026-114938)](https://github.com/ikow/java4shell-poc/blob/310f62c7fa30b7bd6dd47e229bd3b555b3a8e1bd/detection/modsecurity.conf).
