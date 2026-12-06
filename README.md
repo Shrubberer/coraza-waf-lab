@@ -79,8 +79,4 @@ oc apply -n coraza-waf-lab -f policy/starter.yaml
 
 Repeat the marked request on the protected route. Expect **200** after reload.
 
-## Cleanup and Git
 
-Delete the lab workloads with `oc delete namespace coraza-waf-lab`. To remove shared components on a dedicated cluster, run `helm uninstall coraza -n coraza-system`.
-
-To publish, run `git remote add origin YOUR_REMOTE_URL` and `git push -u origin main`.
